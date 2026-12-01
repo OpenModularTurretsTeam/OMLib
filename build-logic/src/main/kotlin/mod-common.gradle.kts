@@ -177,8 +177,36 @@ tasks {
         }
     }
 
+    // An interface method named like a method of a Minecraft class that implements the interface works in every
+    // development run (Mojang names) and fails in a release jar (AbstractMethodError), see HostInterfaceCheck.kt.
+    // Scans every source set of the node against its compile classpath (Mojang names), so it needs no game start.
+    val verifyHostInterfaces = register("verifyHostInterfaces") {
+        group = "verification"
+        description = "Fails if a mod interface method has the name of an inherited Minecraft method (breaks when remapped)"
+        val sets = sourceSets.toList()
+        sets.forEach { set ->
+            dependsOn(set.classesTaskName)
+            inputs.files(set.output.classesDirs)
+            inputs.files(set.compileClasspath)
+        }
+        doLast {
+            val own = sets.flatMap { it.output.classesDirs.files }.filter { it.exists() }
+            val classpath = sets.flatMap { it.compileClasspath.files }.filter { it.exists() }
+            val skipped = mutableListOf<String>()
+            val problems = hostInterfaceProblems(own, classpath, "omtteam.", skipped)
+            if (skipped.isNotEmpty()) {
+                logger.warn("verifyHostInterfaces: ${skipped.size} classes could not be loaded and were not checked, e.g. ${skipped.first()}")
+            }
+            if (problems.isNotEmpty()) {
+                throw GradleException("These interface methods are not implemented by the block entity (or other class) in a remapped jar. " +
+                    "Rename the interface method, or put the call in a default method that casts to the Minecraft class " +
+                    "(see BlockEntityHost):\n" + problems.joinToString("\n"))
+            }
+        }
+    }
+
     check {
-        dependsOn(verifyCoreIsolation)
+        dependsOn(verifyCoreIsolation, verifyHostInterfaces)
     }
 
     jar {

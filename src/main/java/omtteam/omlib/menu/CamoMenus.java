@@ -14,7 +14,7 @@ public final class CamoMenus {
     /** The caller checked that the player may use the menu; the menu itself checks every change again. */
     public static void open(ServerPlayer player, CamoHost host) {
         if (!host.isCamoEnabled() || !(host.canSetCamo(player) || host.canChangeLight(player))) return;
-        MenuCompat.open(player, player.level().getBlockState(host.getBlockPos()).getBlock().getName(),
-                host.getBlockPos(), (containerId, inventory, menuPlayer) -> CamoMenu.server(containerId, inventory, host));
+        MenuCompat.open(player, player.level().getBlockState(host.hostPos()).getBlock().getName(),
+                host.hostPos(), (containerId, inventory, menuPlayer) -> CamoMenu.server(containerId, inventory, host));
     }
 }

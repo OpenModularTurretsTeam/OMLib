@@ -48,7 +48,7 @@ public class CamoMenu extends AbstractContainerMenu {
 
     /** Server side. */
     public static CamoMenu server(int containerId, Inventory inventory, CamoHost host) {
-        CamoMenu menu = new CamoMenu(containerId, inventory, host.getBlockPos(), host, host.supportsLight());
+        CamoMenu menu = new CamoMenu(containerId, inventory, host.hostPos(), host, host.supportsLight());
         menu.display.setItem(0, host.disguiseRules().itemFor(host.getCamo()));
         return menu;
     }
@@ -119,7 +119,7 @@ public class CamoMenu extends AbstractContainerMenu {
 
     /** An empty stack resets the disguise, a block sets it; anything else is ignored. */
     private void setDisguiseFrom(ServerPlayer player, ItemStack stack) {
-        if (host == null || host.isRemoved()) return;
+        if (host == null || host.isHostRemoved()) return;
         if (!host.canSetCamo(player)) {
             player.sendSystemMessage(Component.translatable("message.omlib.not_owner"));
             return;
@@ -136,7 +136,7 @@ public class CamoMenu extends AbstractContainerMenu {
     @Override
     public boolean stillValid(@NotNull Player player) {
         if (host == null) return true; // client side
-        return !host.isRemoved() && player.distanceToSqr(Vec3.atCenterOf(pos)) < MAX_DISTANCE_SQR
+        return !host.isHostRemoved() && player.distanceToSqr(Vec3.atCenterOf(pos)) < MAX_DISTANCE_SQR
                 && (host.canSetCamo(player) || host.canChangeLight(player));
     }
 }

@@ -1,6 +1,6 @@
 package omtteam.omlib.security;
 
-import net.minecraft.core.BlockPos;
+import omtteam.omlib.blockentity.BlockEntityHost;
 import omtteam.omlib.core.security.PlayerIdentity;
 import org.jetbrains.annotations.Nullable;
 
@@ -8,9 +8,7 @@ import org.jetbrains.annotations.Nullable;
  * A block entity with an owner: blocks with a trust list (through {@link TrustHost}) and blocks with an owner only
  * ({@code OwnedBlockEntity}). Claiming, disowning and the map maker's wand only talk to this interface.
  */
-public interface OwnedHost {
-    BlockPos getBlockPos();
-
+public interface OwnedHost extends BlockEntityHost {
     /** The rules of the mod this block belongs to. */
     OwnershipSettings ownershipSettings();
 

@@ -1,9 +1,9 @@
 package omtteam.omlib.camo;
 
-import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.state.BlockState;
+import omtteam.omlib.blockentity.BlockEntityHost;
 import omtteam.omlib.core.camo.CamoLight;
 import org.jetbrains.annotations.Nullable;
 
@@ -11,12 +11,7 @@ import org.jetbrains.annotations.Nullable;
  * A block entity that can be camouflaged: the turret bases and the camouflage trap. Everything that sets or shows a
  * disguise (menu, packets, renderer) only talks to this interface, so bases and traps work identically.
  */
-public interface CamoHost {
-    BlockPos getBlockPos();
-
-    /** Whether the block entity was removed from the world (the menu closes). */
-    boolean isRemoved();
-
+public interface CamoHost extends BlockEntityHost {
     /** The disguise, or {@code null} for the block's own look. */
     @Nullable
     BlockState getCamo();
